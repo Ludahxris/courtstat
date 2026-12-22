@@ -1061,6 +1061,34 @@ body:has(.game-day.active) #saveToast { display:none }
     </div>
   </div>
 
+  <!-- Phase 8: local export / import. No Google Sheets calls. -->
+  <div class="card settings-section" id="backupRestorePanel">
+    <div class="card-label">Backup &amp; Restore</div>
+    <p style="font-size:14px;color:var(--muted2);line-height:1.6;margin-bottom:14px">
+      Save a complete copy of your player profile, game history, shot coordinates, goals,
+      current game, and Google Sheets settings to a JSON file. The file stays on your device
+      unless you share it. Backups may contain personal information and your Apps Script URL.
+    </p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+      <button class="btn btn-primary" type="button" onclick="courtstatDownloadBackup()">Download Backup</button>
+    </div>
+    <div class="card-label">Restore from a file</div>
+    <p style="font-size:13px;color:var(--muted2);line-height:1.5;margin-bottom:10px">
+      Choose a previously downloaded CourtStat backup. Inspect the preview before confirming.
+      Restoring <strong>replaces</strong> data stored on this website, not Google Sheets.
+      Create a backup of your current data first.
+    </p>
+    <input id="backupRestoreFile" type="file" accept=".json,application/json"
+      aria-label="Choose CourtStat backup JSON file" onchange="courtstatPreviewRestore(this)"
+      style="margin-bottom:12px">
+    <button id="backupRestoreApply" class="btn btn-ghost" type="button"
+      onclick="courtstatApplyRestore()" disabled>Restore Selected Backup</button>
+    <p id="backupRestoreStatus" role="status" aria-live="polite"
+      style="font-size:13px;line-height:1.5;margin-top:10px;color:var(--muted2)">
+      No backup selected. Your existing data has not changed.
+    </p>
+  </div>
+
   <!-- Danger zone -->
   <div class="danger-zone">
     <div class="danger-title">Danger Zone</div>
@@ -2809,5 +2837,6 @@ if (new URLSearchParams(location.search).get('view') === 'performance') {
   document.getElementById('performance').open = true;
 }
 </script>
+<script src="backup-restore.js"></script>
 </body>
 </html>
