@@ -1,7 +1,7 @@
-// CourtStat Service Worker v2
+// CourtStat Service Worker v13
 // Caches the app shell for full offline operation
 
-const CACHE_NAME = 'courtstat-v2';
+const CACHE_NAME = 'courtstat-v13';
 
 // Hostnames that should always go straight to network — never intercept
 const PASSTHROUGH_HOSTS = [
@@ -16,7 +16,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache =>
       cache.addAll([
-        '/courtstat/index.html',
+        new Request('/courtstat/index.html',{cache:'reload'}),
         '/courtstat/manifest.json'
       ])
     )
@@ -29,11 +29,11 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(
-        keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
+        keys.filter(k => k.startsWith('courtstat-v') && k !== CACHE_NAME).map(k => caches.delete(k))
       )
     )
   );
-  self.clients.claim();
+  event.waitUntil(self.clients.claim());
 });
 
 // Fetch — let external/API calls pass through, cache-first for app shell
@@ -46,11 +46,34 @@ self.addEventListener('fetch', event => {
   }
 
   // Only cache GET requests
-  if (event.request.method !== 'GET') {
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith('/courtstat/')) {
     return;
   }
 
-  // Cache-first for app shell
+  // Look for updates on each app launch. Only store a valid CourtStat page.
+  if (event.request.mode === 'navigate') {
+    if (url.origin !== self.location.origin || !['/courtstat/', '/courtstat/index.html'].includes(url.pathname)) return;
+    event.respondWith((async () => {
+      let response;
+      try {
+        response = await fetch(event.request, {cache:'reload'});
+      } catch {
+        return (await caches.match('/courtstat/index.html', {cacheName:CACHE_NAME})) || Response.error();
+      }
+      if (response.ok && !response.redirected && response.headers.get('content-type')?.includes('text/html')) {
+        try {
+          const html = await response.clone().text();
+          if (html.includes('id="view-game"')) {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put('/courtstat/index.html', response.clone());
+          }
+        } catch { /* A cache write failure should never block the page. */ }
+      }
+      return response;
+    })());
+    return;
+  }
+  // Cache-first for static assets
   event.respondWith(
     caches.match(event.request).then(cached => {
       if (cached) return cached;

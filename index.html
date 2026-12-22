@@ -458,6 +458,150 @@ main   { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
   padding:18px; margin-top:20px;
 }
 .danger-title { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--red); margin-bottom:12px; }
+
+@media(max-width:768px) {
+  main { padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
+}
+.mode-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px }
+.mode-row button, .game-options summary, .game-options button { min-height:44px; cursor:pointer }
+.game-options summary { padding:12px 0; color:var(--muted2) }
+.quick-score, .recent { display:none }
+.game-day { max-width:520px; margin:auto; padding-bottom:86px; animation:none }
+@media(min-height:760px) {
+  .game-day #gamePlayerName { display:block !important; margin:16px 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:32px }
+}
+.game-day .quick-score { display:block; color:var(--gold); font:bold 20px system-ui }
+.game-day :is(.page-title,.page-sub,.card,.live-score,.stat-panel,.fg-totals,.game-options,.action-bar .undo-global,.shooting-pct,.sb-icon,.sb-lbl,.ob-icon) { display:none !important }
+.game-day :is(.shooting-grid,.other-stats-grid) { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-bottom:12px }
+.game-day .shooting-card-header { padding:6px 0; justify-content:center }
+.game-day .shooting-card-title { font:bold 14px system-ui; letter-spacing:0 }
+.game-day .shooting-tally { padding:4px 0; font-size:18px }
+.game-day .shot-row { flex-direction:column; gap:4px }
+.game-day button { touch-action:manipulation; min-height:44px }
+.game-day .shot-btn { justify-content:center; padding:4px 0; font:bold 15px system-ui; min-height:56px; border:0 }
+.game-day .made { color:#83fac0; background:#123b32 }
+.game-day .miss { color:#ffacb5; background:#47202b }
+.game-day .undo-row { min-height:44px; font-size:12px; color:#c4ccda; letter-spacing:0 }
+.game-day .other-btn { min-height:62px; padding:6px 0; gap:2px }
+.game-day .ob-lbl { color:#d5dcea; font:bold 12px system-ui; letter-spacing:0 }
+.game-day button:active { filter:brightness(1.65) }
+.game-day button:focus-visible { outline:3px solid white; outline-offset:-3px }
+.game-day .recent {
+  display:flex; position:fixed; bottom:env(safe-area-inset-bottom); left:0; right:0;
+  max-width:520px; margin:auto; background:#171b22; border-top:2px solid var(--orange);
+  align-items:center; justify-content:space-between; padding:10px 14px; gap:8px;
+  font:600 14px system-ui; z-index:10
+}
+.game-day .recent button { flex:none; color:white; min-width:96px }
+.recent button:disabled { opacity:.5 }
+@media(max-width:768px) {
+  .game-day .recent { bottom:calc(57px + env(safe-area-inset-bottom)) }
+}
+body:has(.game-day.active) #saveToast { display:none }
+
+@media (max-width: 768px), (pointer: coarse) {
+  main input, main textarea, main select { font-size:16px }
+  body.editing main { padding-bottom:calc(var(--keyboard-space, 0px) + 100px) }
+  .modal-overlay.open { top:var(--visible-top, 0px); bottom:auto; height:var(--visible-height, 100dvh); z-index:300 }
+  .modal-box { max-height:calc(100% - 24px); overflow-y:auto; overscroll-behavior:contain }
+}
+
+.period-row { display:flex; gap:8px; margin-bottom:10px }
+.period-row select,.review { flex:1; min-width:0; min-height:44px; background:var(--surface2); border:1px solid var(--border2); border-radius:9px; padding:6px; color:var(--text); font:600 16px system-ui }
+.review { color:#ffab67; cursor:pointer; grid-column:1/-1; width:100% }
+.game-day .mode-row { margin-bottom:6px }
+@media(max-height:740px){
+ .game-day .shot-btn:not(.undo-row){min-height:48px}
+ .game-day .other-btn {min-height:52px;padding:3px 0}
+ .game-day .ob-val {font-size:16px}
+ .game-day .other-stats-grid {gap:5px}
+}
+#report { margin:auto; width:min(94vw,490px); max-height:82dvh; overflow-y:auto; overscroll-behavior:contain; border-radius:16px; border:1px solid var(--border2); background:var(--surface); color:var(--text); padding:0 14px 16px; font:14px/1.6 system-ui }
+#report::backdrop {background:#000b}
+#report form {position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:var(--surface);padding:10px 0;gap:6px}
+#report button {flex:none;width:auto;min-width:70px}
+#report h3 {color:var(--gold);margin:14px 0 6px}
+#report article,#report li {border-top:1px solid var(--border);padding:8px 0;list-style:none}
+#report strong {color:#ffad69}
+#report ol {padding:0}
+
+#report li {display:flex;align-items:center;justify-content:space-between;gap:6px}
+#editor {margin:auto;padding:20px;width:min(94vw,390px);max-height:90dvh;overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--border2);border-radius:16px;font:16px system-ui}
+#editor::backdrop {background:#000c}
+#editor label {display:block;margin:16px 0;color:#ced5df}
+#editor select {display:block;margin-top:6px;width:100%;min-height:48px;background:var(--surface2);color:white;font-size:16px;border:1px solid var(--border2);border-radius:8px;padding:6px}
+#editor footer {display:flex;gap:10px}
+#editor button {min-height:46px}
+#deletePlay {margin-top:18px;background:none;color:#ffabb2;border-color:#7a3641}
+
+#performance {margin-bottom:24px;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:0 14px 14px;font:14px/1.5 system-ui;font-variant-numeric:tabular-nums}
+#performance:not([open]) {padding-bottom:0}
+#performance summary {cursor:pointer;font-weight:700;padding:14px 0;color:#ffab65;font-size:17px}
+#performance h3 {font-size:15px;margin:18px 0 8px}
+#performance p {font-size:13px;color:#bdc6d5;overflow-wrap:anywhere}
+#performance .metrics {display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.metrics button {min-height:44px;background:var(--surface2);border:1px solid var(--border2);color:#d7dfec;border-radius:8px;font:bold 14px system-ui;cursor:pointer}
+.metrics button[aria-pressed=true] {background:var(--orange);color:#101014}
+#trend {display:flex;gap:6px;overflow-x:auto;padding:8px 0;background:repeating-linear-gradient(to top,transparent 0 37px,#ffffff0c 37px 38px)}
+#trend button {flex:1 0 54px;max-width:100px;min-height:145px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;background:none;border:none;color:#e4e9f1;font:600 12px system-ui;cursor:pointer}
+#trend button[aria-pressed=true] {background:#ffffff0b;border-radius:6px;color:#ffb678}
+#trend i {width:55%;background:linear-gradient(#ffae61,#f97316);border-radius:5px 5px 1px 1px}
+#performance .line {display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;text-align:right;padding:7px 0;border-top:1px solid var(--border)}
+#performance .line :first-child{text-align:left}
+#performance .peak {color:var(--gold)}
+#performance .split {display:grid;grid-template-columns:90px 1fr 44px;align-items:center;gap:6px;margin:7px 0}
+.split i {height:9px;border-radius:5px;background:#7db9ff}
+.split b {text-align:right}
+
+.period-row .review {font-size:14px;padding:4px 1px}
+.period-row select {flex:1.15;font-size:16px;padding:2px}
+#courtPanel {margin:auto;width:min(96vw,480px);max-height:92dvh;overflow:auto;background:#11151c;color:#edf1fa;border:1px solid #394452;border-radius:16px;padding:14px;font:14px/1.45 system-ui}
+#courtPanel::backdrop {background:#000c}
+#courtPanel .court-row {display:flex;align-items:center;gap:10px;justify-content:space-between;margin:6px 0}
+#courtPanel .court-head {position:sticky;top:-14px;background:#11151c;padding:8px 0;z-index:2}
+#courtPanel h2 {font-size:19px}
+#courtPanel button {min-height:46px;border-radius:9px;font:700 16px system-ui;cursor:pointer;padding:6px 13px}
+#courtPanel button:disabled {opacity:.4}
+#courtPanel .court-head button {flex:none;width:auto}
+#courtPanel svg {display:block;width:100%;border-radius:8px;margin:8px 0}
+#shotChart,#courtPanel svg[tabindex] {-webkit-tap-highlight-color:transparent;cursor:crosshair;touch-action:manipulation}
+#courtPanel p {color:#c5cedb;margin:6px 0}
+#courtPanel .result {flex:1;border:0;color:#07121a;background:#6ce5ac}
+#courtPanel .result:last-child {background:#ff96a1}
+#courtPanel .zone-line {display:grid;grid-template-columns:1fr 55px 68px;border-top:1px solid #303945;padding:7px 0;font-variant-numeric:tabular-nums}
+#courtPanel .zone-line b {text-align:right}
+#courtPanel .heatkey {display:inline-block;width:66px;height:10px;background:linear-gradient(90deg,#244c87,#825837,#ff922e);border-radius:5px}
+#courtPanel [hidden] {display:none!important}
+#locationEdit,#report .game-map,#seasonMap {margin:10px 0;width:100%}
+
+#reportTools {max-width:720px;margin:0 auto 26px}
+#reportTools select,#reportTools button {width:100%;font-size:16px;min-height:48px;margin:6px 0 12px}
+#reportTools canvas {width:100%;height:auto;border-radius:10px;display:block}
+#reportTools [hidden] {display:none}
+#reportTools p {font:14px/1.5 system-ui;color:#c5cedb;margin:8px 0}
+#reportTools button:disabled {opacity:.5}
+.receipt-layout>* {min-width:0}
+
+#goals {font:14px/1.5 system-ui;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0 14px;margin-bottom:14px;color:#e2e8f0;font-variant-numeric:tabular-nums}
+#goals summary {font-size:17px;font-weight:700;color:#ffab65;cursor:pointer;padding:14px 0}
+#goals p {color:#b9c6d6;margin:6px 0 10px;overflow-wrap:anywhere}
+#goals h3 {margin-top:18px;font-size:16px}
+#goalInputs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#goalInputs input {display:block;min-height:46px;width:100%;font:16px system-ui;margin-top:4px}
+#goals button {min-height:46px;margin:10px 0}
+#legacyLabel {display:flex;align-items:center;gap:10px;min-height:46px}
+#legacyLabel[hidden],#goals [hidden] {display:none}
+#legacyGames {width:22px;height:22px;accent-color:var(--orange)}
+#goals progress {width:100%;height:12px;accent-color:var(--orange);display:block;margin:6px 0 12px}
+#goals progress.met {accent-color:#44da99}
+#goals .pair {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px}
+#goals .pair strong {color:#91edc2}
+#badges {display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+#badges span {border-radius:12px;padding:8px 12px;background:#332615;color:#ffcf7b;border:1px solid #70512e;font-weight:700}
+#goals .trend {display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;text-align:right;border-bottom:1px solid var(--border);padding:6px 0}
+#goals .trend :first-child {text-align:left}
+#goals .up {color:#78e8b3}
+#goals .down {color:#ffa3ad}
 </style>
 </head>
 <body>
@@ -548,6 +692,17 @@ main   { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 
 <!-- ═══ LIVE GAME ═══ -->
 <div id="view-game" class="view">
+  <div class="mode-row">
+    <button class="btn btn-primary" id="modeButton" onclick="toggleGameDay()">Game Day</button>
+    <span class="quick-score"><span id="quickPts">0</span> PTS</span>
+  </div>
+  <div class="period-row">
+    <select id="period" aria-label="Period for new plays" onchange="saveAll()">
+      <option value="">Period off</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option><option>OT</option>
+    </select>
+    <button class="review" id="shotChart" onclick="showCourt()">Shot chart</button>
+    <button class="review" onclick="reviewGame()">Play-by-play</button>
+  </div>
   <div class="page-title" id="gamePlayerName">—</div>
   <div class="page-sub" id="gamePlayerMeta">Set up your player first</div>
 
@@ -563,7 +718,7 @@ main   { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
   </div>
 
   <!-- Player pts live display -->
-  <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 22px;margin-bottom:20px;">
+  <div class="live-score" style="display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 22px;margin-bottom:20px;">
     <div style="font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--gold);line-height:1" id="myScore">0</div>
     <div style="font-size:12px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;line-height:1.6">
       Player<br>Points
@@ -607,19 +762,19 @@ main   { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
       </div>
       <div class="shot-btns-wrap">
         <div class="shot-row">
-          <button class="shot-btn made" onclick="shoot('2','make')">
+          <button class="shot-btn made" aria-label="2PT Made" onclick="shoot('2','make')">
             <span class="sb-icon">🟠</span>
             <span>+2 Made</span>
             <span class="sb-lbl">+2 pts · FGM · FGA</span>
           </button>
-          <button class="shot-btn miss" onclick="shoot('2','miss')">
+          <button class="shot-btn miss" aria-label="2PT Miss" onclick="shoot('2','miss')">
             <span class="sb-icon">✕</span>
             <span>Miss</span>
             <span class="sb-lbl">FGA only · no pts</span>
           </button>
         </div>
         <button class="shot-btn undo-row" style="width:100%;border-radius:0 0 9px 9px" onclick="undoType('2')">
-          ↩ Undo Last 2PT
+          ↩ Undo 2PT
         </button>
       </div>
     </div>
@@ -635,19 +790,19 @@ main   { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
       </div>
       <div class="shot-btns-wrap">
         <div class="shot-row">
-          <button class="shot-btn made" onclick="shoot('3','make')">
+          <button class="shot-btn made" aria-label="3PT Made" onclick="shoot('3','make')">
             <span class="sb-icon">🟣</span>
             <span>+3 Made</span>
             <span class="sb-lbl">+3 pts · 3PM · 3PA</span>
           </button>
-          <button class="shot-btn miss" onclick="shoot('3','miss')">
+          <button class="shot-btn miss" aria-label="3PT Miss" onclick="shoot('3','miss')">
             <span class="sb-icon">✕</span>
             <span>Miss</span>
             <span class="sb-lbl">3PA only · no pts</span>
           </button>
         </div>
         <button class="shot-btn undo-row" style="width:100%;border-radius:0 0 9px 9px" onclick="undoType('3')">
-          ↩ Undo Last 3PT
+          ↩ Undo 3PT
         </button>
       </div>
     </div>
@@ -663,19 +818,19 @@ main   { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
       </div>
       <div class="shot-btns-wrap">
         <div class="shot-row">
-          <button class="shot-btn made" onclick="shoot('ft','make')">
+          <button class="shot-btn made" aria-label="FT Made" onclick="shoot('ft','make')">
             <span class="sb-icon">🔵</span>
             <span>FT Made</span>
             <span class="sb-lbl">+1 pt · FTM · FTA</span>
           </button>
-          <button class="shot-btn miss" onclick="shoot('ft','miss')">
+          <button class="shot-btn miss" aria-label="FT Miss" onclick="shoot('ft','miss')">
             <span class="sb-icon">✕</span>
             <span>Miss</span>
             <span class="sb-lbl">FTA only · no pts</span>
           </button>
         </div>
         <button class="shot-btn undo-row" style="width:100%;border-radius:0 0 9px 9px" onclick="undoType('ft')">
-          ↩ Undo Last FT
+          ↩ Undo FT
         </button>
       </div>
     </div>
@@ -726,8 +881,16 @@ main   { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 
   <div class="action-bar">
     <button class="undo-global" onclick="undoLast()">↩ Undo Last Action</button>
-    <button class="btn btn-ghost" onclick="resetGame()">Reset</button>
+
     <button class="btn btn-primary" onclick="finalizeGame()">Finalize Game →</button>
+  </div>
+  <details class="game-options">
+    <summary>Game options</summary>
+    <button class="btn btn-ghost" onclick="resetGame()">Reset game</button>
+  </details>
+  <div class="recent">
+    <span id="lastPlay" role="status" aria-atomic="true"></span>
+    <button id="quickUndo" class="undo-global" onclick="undoLast()">↩ Undo</button>
   </div>
   <div id="syncIndicator" style="text-align:right;margin-top:8px;min-height:24px"></div>
 </div>
@@ -737,6 +900,25 @@ main   { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
   <div class="page-title" id="seasonTitle">2025 Season</div>
   <div class="page-sub" id="seasonSub">Player stats across all games</div>
 
+  <details id="goals">
+    <summary>Goals &amp; milestones</summary>
+    <p id="goalScope"></p>
+    <label id="legacyLabel" hidden><input type="checkbox" id="legacyGames" onchange="drawGoals()">Include older games without a profile</label>
+    <div id="goalBars"></div>
+    <button id="changeGoals" class="review" aria-controls="goalForm" onclick="toggleGoals()">Set goals</button>
+    <form id="goalForm" hidden>
+      <p>Set per-game averages and shooting percentages. Leave a target blank to remove it.</p>
+      <div id="goalInputs"></div>
+      <button type="submit" class="btn btn-primary">Save goals</button>
+      <button type="button" class="btn btn-ghost" onclick="toggleGoals()">Cancel</button>
+    </form>
+    <div id="goalStatus" role="status"></div>
+    <div id="goalStats"></div>
+  </details>
+  <details id="performance" open>
+    <summary>Player Performance</summary>
+    <div id="dash"></div>
+  </details>
   <div class="season-controls">
     <div class="toggle-pair">
       <button class="toggle-opt on" id="togTotals" onclick="setSeasonView('totals')">Totals</button>
@@ -766,7 +948,14 @@ main   { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 
 <!-- ═══ RECEIPT ═══ -->
 <div id="view-receipt" class="view">
-  <div class="page-title">Send Receipt</div>
+  <div id="reportTools">
+    <div class="page-title">Game reports</div>
+    <div class="field"><label for="reportGame">Finalized game</label><select id="reportGame" onchange="paintReport()"></select></div>
+    <p role="status" id="reportStatus"></p>
+    <button class="btn btn-primary" id="pdfButton" onclick="downloadReport()" disabled>Download PDF</button>
+    <canvas hidden id="gameSheet" width="1440" height="2040" role="img"></canvas>
+  </div>
+  <div class="page-title">Send text receipt</div>
   <div class="page-sub">Share stats via email or text message</div>
 
   <div style="display:flex;gap:12px;margin-bottom:16px">
@@ -805,6 +994,32 @@ main   { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 </div>
 
 </main>
+<dialog id="courtPanel" aria-labelledby="courtHeading">
+  <div class="court-row court-head"><h2 id="courtHeading"></h2><button class="review" onclick="this.closest('dialog').close()">Close</button></div>
+  <p id="courtHint"></p>
+  <div id="courtImage"></div>
+  <strong id="spotLabel" role="status"></strong>
+  <div class="court-row" id="courtActions"></div>
+  <button class="review" id="manualEntry" hidden>Manual entry</button>
+  <p id="coverage"></p>
+  <p><span style="color:#63efab">● Made</span> · <span style="color:#ff929f">✕ Miss</span> · Low <span class="heatkey"></span> High FG%</p>
+  <div id="zones"></div>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+  <h2 id="editTitle">Edit play</h2>
+  <label>Action<select id="editAction"></select></label>
+  <button class="review" id="locationEdit">Set location</button>
+  <label>Period<select id="editPeriod"></select></label>
+  <footer>
+    <button class="review" id="cancelEdit">Cancel</button>
+    <button class="btn btn-primary" id="saveEdit">Save play</button>
+  </footer>
+  <button class="review" id="deletePlay">Delete play</button>
+</dialog>
+<dialog id="report" aria-labelledby="reportTitle">
+  <form method="dialog"><h2 id="reportTitle">Game breakdown</h2><button class="review">Done</button></form>
+  <div id="breakdown"></div>
+</dialog>
 
 <!-- ═══ SETTINGS ═══ -->
 <div id="view-settings" class="view">
@@ -889,6 +1104,7 @@ main   { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 const LS_PLAYER  = 'courtstat_player';
 const LS_GAMELOG = 'courtstat_gamelog';
 const LS_LIVE    = 'courtstat_live';    // in-progress game stats
+const periodSelect = document.getElementById('period');
 const LS_UNDO    = 'courtstat_undo';    // undo stack for live game
 
 // ════════════════════════════════════════
@@ -899,7 +1115,7 @@ function saveAll() {
     localStorage.setItem(LS_PLAYER,  JSON.stringify(player));
     localStorage.setItem(LS_GAMELOG, JSON.stringify(gameLog));
     localStorage.setItem(LS_LIVE,    JSON.stringify(g));
-    localStorage.setItem(LS_UNDO,    JSON.stringify({ stack: undoStack, byType: undoByType }));
+    localStorage.setItem(LS_UNDO,    JSON.stringify({ stack: undoStack, byType: undoByType, period: periodSelect.value }));
     showSaveToast();
   } catch(e) {
     console.warn('localStorage save failed:', e);
@@ -920,8 +1136,11 @@ function loadAll() {
     const su = localStorage.getItem(LS_UNDO);
     if (su) {
       const u = JSON.parse(su);
+      periodSelect.value = u.period || '';
       undoStack  = u.stack   || [];
-      undoByType = u.byType  || { '2':[], '3':[], ft:[], other:[] };
+      // Both undo paths remove entries by identity. JSON loses shared references.
+      undoByType = { '2':[], '3':[], ft:[], other:[] };
+      for (const entry of undoStack) undoByType[entry.type].push(entry);
     }
   } catch(e) {
     console.warn('localStorage load failed:', e);
@@ -930,13 +1149,14 @@ function loadAll() {
 
 function clearAllData() {
   if (!confirm('⚠ This will permanently delete ALL local data — player info, game log, credentials, and in-progress stats. Your Google Sheet is NOT affected. Are you sure?')) return;
-  [LS_PLAYER, LS_GAMELOG, LS_LIVE, LS_UNDO, LS_SHEETS, LS_SYNCLOG, LS_SYNCED].forEach(k => localStorage.removeItem(k));
+  [GOAL_KEY, LS_PLAYER, LS_GAMELOG, LS_LIVE, LS_UNDO, LS_SHEETS, LS_SYNCLOG, LS_SYNCED].forEach(k => localStorage.removeItem(k));
   Object.assign(player, { num:'', name:'', pos:'PG', team:'', season:'2025 Season' });
   Object.assign(sheetsConfig, { scriptUrl: DEFAULT_SCRIPT_URL, tabName: 'Sheet1' });
   gameLog    = [];
   syncLog    = [];
   syncedIds  = new Set();
   g          = freshStats();
+  periodSelect.value = '';
   undoStack  = [];
   undoByType = { '2':[], '3':[], ft:[], other:[] };
   ['pNum','pName','pTeam'].forEach(id => document.getElementById(id).value = '');
@@ -998,6 +1218,7 @@ function freshStats() {
 // Load persisted data immediately on script start
 loadAll();
 
+
 // Derived
 const fgm   = () => g.fg2m + g.fg3m;
 const fga   = () => g.fg2a + g.fg3a;
@@ -1031,7 +1252,7 @@ function showView(name, btn) {
 
   if (name==='game')     refreshAll();
   if (name==='season')   renderSeason();
-  if (name==='receipt')  buildReceipt();
+  if (name==='receipt') { prepareReports(); buildReceipt(); }
   if (name==='settings') populateSettingsFields();
 }
 
@@ -1072,7 +1293,7 @@ function savePlayer() {
 //    MISS  → attCount++ only (no made, no pts change)
 // ════════════════════════════════════════
 
-function shoot(type, result) {
+function shoot(type, result, spot) {
   let entry;
   if (type === '2') {
     if (result === 'make') {
@@ -1102,6 +1323,8 @@ function shoot(type, result) {
       entry = { type:'ft', result:'miss' };
     }
   }
+  if (spot) entry.spot = spot;
+  entry.period = periodSelect.value;
   undoStack.push(entry);
   undoByType[type].push(entry);
   refreshAll();
@@ -1111,6 +1334,7 @@ function shoot(type, result) {
 function addOther(stat) {
   g[stat]++;
   const entry = { type:'other', stat };
+  entry.period = periodSelect.value;
   undoStack.push(entry);
   undoByType.other.push(entry);
   const ids = { reb:'bReb', ast:'bAst', stl:'bStl', blk:'bBlk', to:'bTo', foul:'bFoul' };
@@ -1152,7 +1376,7 @@ function undoLast() {
   const idx = stack.lastIndexOf(entry);
   if (idx !== -1) stack.splice(idx, 1);
   reverseEntry(entry);
-  refreshAll();
+  refreshAll(entry);
   saveAll();
 }
 
@@ -1165,13 +1389,14 @@ function undoType(type) {
   const idx = undoStack.lastIndexOf(entry);
   if (idx !== -1) undoStack.splice(idx, 1);
   reverseEntry(entry);
-  refreshAll();
+  refreshAll(entry);
   saveAll();
 }
 
 function resetGame() {
   if (!confirm('Reset all game stats?')) return;
   g = freshStats();
+  periodSelect.value = '';
   undoStack = [];
   undoByType = { '2':[], '3':[], ft:[], other:[] };
   document.getElementById('gOpp').value = '';
@@ -1227,7 +1452,7 @@ function confirmFinalize() {
   const newGame = {
     id: Date.now().toString(), date, opp, loc, ourScore, theirScore,
     result: ourScore > theirScore ? 'W' : ourScore < theirScore ? 'L' : 'T',
-    stats: { ...g }
+    profile: {...player}, plays: undoStack.slice(), stats: { ...g }
   };
   gameLog.push(newGame);
 
@@ -1235,6 +1460,7 @@ function confirmFinalize() {
 
   // Reset for next game
   g = freshStats();
+  periodSelect.value = '';
   undoStack = [];
   undoByType = { '2':[], '3':[], ft:[], other:[] };
   document.getElementById('gOpp').value = '';
@@ -1249,7 +1475,296 @@ function confirmFinalize() {
 // ════════════════════════════════════════
 //  REFRESH ALL UI
 // ════════════════════════════════════════
-function refreshAll() {
+function toggleGameDay() {
+  const active = document.getElementById('view-game').classList.toggle('game-day');
+  document.getElementById('modeButton').textContent = active ? 'Regular view' : 'Game Day';
+  document.querySelector('.game-options').open = false;
+  window.scrollTo(0, 0);
+}
+
+function countPlay(stats, play) {
+    if (play.type === 'other') stats[play.stat]++;
+    else {
+      const key = play.type === 'ft' ? 'ft' : 'fg' + play.type;
+      stats[key+'a']++;
+      if (play.result === 'make') {
+        stats[key+'m']++;
+        stats.pts += play.type === 'ft' ? 1 : Number(play.type);
+      }
+    }
+}
+
+// Coordinates use the same 500 x 420 units as the half-court drawing.
+function shotZone({x,y}) {
+  if (x >= 190 && x <= 310 && y <= 190) return 0;
+  if (x >= 60 && x <= 440 && (y <= 55 || Math.hypot(x-250,y-55) <= 200)) return 1;
+  if (y <= 117.45) return x < 250 ? 2 : 3;
+  return x < 150 ? 4 : x > 350 ? 6 : 5;
+}
+const zoneNames = ['Paint','Midrange','Left corner 3','Right corner 3','Left wing 3','Top 3','Right wing 3'];
+const shotValue = spot => shotZone(spot) < 2 ? '2' : '3';
+const isFieldGoal = play => play.type === '2' || play.type === '3';
+
+function drawCourt(container,shots,zones,live) {
+  function heat(i) {
+    const [m,a] = zones[i];
+    if (!a) return '#232c37';
+    const t=m/a;
+    return 'rgb('+Math.round(36+219*t)+','+Math.round(76+70*t)+','+Math.round(135-89*t)+')';
+  }
+  container.innerHTML = `<svg viewBox="0 0 500 420" aria-label="Half court, hoop at top" ${live?'tabindex="0"':''}>
+    <rect width="500" height="420" fill="${heat(5)}"/>
+    <rect width="150" height="420" fill="${heat(4)}"/><rect x="350" width="150" height="420" fill="${heat(6)}"/>
+    <rect width="60" height="117.45" fill="${heat(2)}"/><rect x="440" width="60" height="117.45" fill="${heat(3)}"/>
+    <g stroke="#e7efffc0" stroke-width="2" fill="none">
+      <path d="M0 117.45H60 M440 117.45H500 M150 228V420 M350 228V420" stroke-dasharray="5 6" opacity=".55"/>
+      <path d="M60 0V117.45 A200 200 0 0 0 440 117.45 V0Z" fill="${heat(1)}"/>
+      <rect x="190" width="120" height="190" fill="${heat(0)}"/>
+      <circle cx="250" cy="190" r="60" stroke-dasharray="5 6"/>
+      <path d="M190 190a60 60 0 0 0 120 0 M190 420a60 60 0 0 1 120 0 M210 55a40 40 0 0 0 80 0"/>
+      <path d="M220 40H280" stroke-width="5"/><circle cx="250" cy="55" r="10" stroke="#ffb357" stroke-width="5"/>
+      <rect x="1" y="1" width="498" height="418"/>
+    </g>
+    <g id="markers"></g><circle id="targetDot" r="13" stroke="white" stroke-width="4" fill="#080a0eaa" visibility="hidden"/>
+  </svg>`;
+  const svg=container.querySelector('svg');
+  for (const {spot,result} of shots) {
+    const marker=document.createElementNS(svg.namespaceURI,'path');
+    marker.setAttribute('transform','translate('+spot.x+' '+spot.y+')');
+    const made=result==='make';
+    marker.setAttribute('d',made?'M-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0':'M-8 -5L-5 -8 0 -3 5 -8 8 -5 3 0 8 5 5 8 0 3 -5 8 -8 5 -3 0Z');
+    marker.setAttribute('fill',made?'#61ffab':'#ff647f');
+    marker.setAttribute('stroke','#101824');
+    marker.setAttribute('stroke-width','2');
+    svg.querySelector('#markers').append(marker);
+  }
+  return svg;
+}
+
+function showCourt(games=null, editing=null) {
+  const byId = id => document.getElementById(id);
+  const panel = byId('courtPanel');
+  const live = !games;
+  const plays = live ? undoStack : games.flatMap(game=>game.plays || []);
+  const total = live ? fga() : games.reduce((sum,game)=>sum+game.stats.fg2a+game.stats.fg3a,0);
+  const shots = plays.filter(play=>isFieldGoal(play) && play.spot);
+  const zones = zoneNames.map(()=>[0,0]);
+  for (const play of shots) {
+    const zone = zones[shotZone(play.spot)];
+    zone[1]++;
+    if (play.result==='make') zone[0]++;
+  }
+  set('courtHeading', editing ? 'Edit location' : live ? 'Live shot chart' : games===gameLog ? 'Season shot chart' : 'Game shot chart');
+  set('courtHint', live ? 'Tap a spot or use arrow keys. The arc sets the shot value.' : 'Field goal percentage by zone. Gray areas have no attempts.');
+  set('coverage', shots.length + ' of ' + total + ' field goals mapped · Free throws excluded');
+  const table = byId('zones');
+  table.replaceChildren();
+  zones.forEach(([m,a],i)=>{
+    const line = document.createElement('div');
+    line.className='zone-line';
+    for (const text of [zoneNames[i],m+'/'+a,a ? (100*m/a).toFixed(1)+'%' : '—']) {
+      const cell = document.createElement(line.childElementCount?'b':'span');
+      cell.textContent=text;
+      line.append(cell);
+    }
+    table.append(line);
+  });
+  const svg=drawCourt(byId('courtImage'),shots,zones,live);
+  const manual=byId('manualEntry');
+  manual.hidden=!live || !!editing;
+  manual.onclick=()=>{
+    panel.close();
+    document.querySelector('.shooting-grid').scrollIntoView({block:'center'});
+  };
+  const actions=byId('courtActions');
+  actions.replaceChildren();
+  actions.hidden=!live;
+  let spot=null;
+  set('spotLabel',live?'Choose a location':'');
+  function choose(x,y) {
+    spot={x:Math.max(0,Math.min(500,Math.round(x))),y:Math.max(0,Math.min(420,Math.round(y)))};
+    const target=byId('targetDot');
+    target.setAttribute('cx',spot.x);
+    target.setAttribute('cy',spot.y);
+    target.setAttribute('visibility','visible');
+    set('spotLabel',zoneNames[shotZone(spot)]+' · '+shotValue(spot)+'PT');
+    for (const button of actions.children) button.disabled=false;
+  }
+  if (live) {
+    svg.onclick=e=>{
+      const r=svg.getBoundingClientRect();
+      choose((e.clientX-r.left)*500/r.width,(e.clientY-r.top)*420/r.height);
+    };
+    svg.onkeydown=e=>{
+      const move={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];
+      if (!move) return;
+      e.preventDefault();
+      choose((spot?.x ?? 250)+move[0],(spot?.y ?? 190)+move[1]);
+    };
+    for (const label of editing ? ['Use spot','Clear spot'] : ['Made','Miss']) {
+      const button=document.createElement('button');
+      button.className='result';
+      button.textContent=label;
+      button.disabled=label!=='Clear spot';
+      button.onclick=()=>{
+        if (editing) {
+          panel.close();
+          editing.accept(label==='Clear spot'?null:spot);
+          return;
+        }
+        if (!spot) return;
+        const type=shotValue(spot);
+        shoot(type,label==='Made'?'make':'miss',spot);
+        spot=null;
+        const keyboard = document.activeElement===button && button.matches(':focus-visible');
+        showCourt();
+        set('spotLabel',type+'PT '+label.toLowerCase()+' · '+g.pts+' PTS · Tap next spot');
+        if (keyboard) panel.querySelector('svg').focus({preventScroll:true});
+      };
+      actions.append(button);
+    }
+    if (editing?.spot) choose(editing.spot.x,editing.spot.y);
+  }
+  if (!panel.open) {
+    panel.showModal();
+    panel.scrollTop=0;
+  }
+}
+
+function editPlay(i) {
+  const original = undoStack[i];
+  const editor = document.getElementById('editor');
+  const action = document.getElementById('editAction');
+  const period = document.getElementById('editPeriod');
+  const choices = ['2','3','ft'].flatMap(type =>
+    ['make','miss'].map(result => ({type, result}))
+  ).concat(['reb','ast','stl','blk','to','foul'].map(stat => ({type:'other', stat})));
+  set('editTitle', 'Edit play #' + (i+1));
+  action.replaceChildren(...choices.map(play => new Option(playName(play))));
+  action.value = playName(original);
+  const locationButton=document.getElementById('locationEdit');
+  let spot=original.spot;
+  function syncSpot() {
+    const choice=choices[action.selectedIndex];
+    locationButton.hidden=!isFieldGoal(choice);
+    if (spot && shotValue(spot)!==choice.type) spot=null;
+    locationButton.textContent=spot ? 'Change · '+zoneNames[shotZone(spot)] : 'Set location';
+  }
+  action.onchange=syncSpot;
+  syncSpot();
+  locationButton.onclick=()=>showCourt(null,{spot,accept(next) {
+    spot=next;
+    if (spot) action.value=playName({...choices[action.selectedIndex],type:shotValue(spot)});
+    syncSpot();
+  }});
+  period.replaceChildren(...Array.from(periodSelect.options, opt =>
+    new Option(opt.value || 'Unassigned', opt.value)));
+  period.value = original.period || '';
+
+  function apply(replacement) {
+    if (undoStack[i] !== original) return;
+    // Change only this play's contribution so older totals are retained.
+    reverseEntry(original);
+    if (replacement) {
+      countPlay(g, replacement);
+      undoStack[i] = replacement;
+    } else {
+      undoStack.splice(i, 1);
+    }
+    for (const stack of Object.values(undoByType)) stack.length = 0;
+    for (const play of undoStack) undoByType[play.type].push(play);
+    refreshAll();
+    saveAll();
+    editor.close();
+    reviewGame();
+    set('changeNotice', replacement ? 'Updated play #' + (i+1) + ' · ' + playName(replacement) : 'Deleted play #' + (i+1) + ' · ' + playName(original));
+  }
+  document.getElementById('cancelEdit').onclick = () => editor.close();
+  document.getElementById('saveEdit').onclick = () => apply({...choices[action.selectedIndex], period:period.value, ...(spot?{spot}:{})});
+  document.getElementById('deletePlay').onclick = () => {
+    if (confirm('Delete play #' + (i+1) + ' · ' + (original.period || 'Unassigned') + ' · ' + playName(original) + '? This cannot be undone.')) apply(null);
+  };
+  editor.showModal();
+}
+
+function reviewGame(index) {
+  const saved = gameLog[index];
+  const plays = saved ? saved.plays || [] : undoStack;
+  const totals = saved ? saved.stats : g;
+  const root = document.getElementById('breakdown');
+  root.replaceChildren();
+  function add(parent, tag, text) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  add(root, 'b', (saved ? saved.opp : 'Live game') + ' · ' + totals.pts + ' PTS');
+  const mapButton=add(root,'button','Shot chart');
+  mapButton.className='review game-map';
+  mapButton.onclick=()=>showCourt([saved || {stats:g,plays}]);
+  if (!saved) {
+    const notice = add(root, 'p', '');
+    notice.id = 'changeNotice';
+    notice.setAttribute('role', 'status');
+  }
+  add(root, 'h3', 'Period splits');
+  const periods = ['Q1','Q2','Q3','Q4','OT'];
+  const label = play => periods.includes(play.period) ? play.period : 'Unassigned';
+  const splits = new Map();
+  // Remaining totals cover both untagged plays and older games without an event log.
+  const remaining = { ...totals };
+  for (const play of plays) {
+    const period = label(play);
+    if (period === 'Unassigned') continue;
+    if (!splits.has(period)) splits.set(period, freshStats());
+    const stats = splits.get(period);
+    countPlay(stats, play);
+  }
+  for (const stats of splits.values()) {
+    for (const key of Object.keys(stats)) remaining[key] -= stats[key];
+  }
+  if (Object.values(remaining).some(Boolean)) splits.set('Unassigned', remaining);
+  for (const name of [...periods, 'Unassigned']) {
+    const s = splits.get(name);
+    if (!s) continue;
+    const card = add(root, 'article', '');
+    add(card, 'strong', name + ' · ' + s.pts + ' PTS');
+    add(card, 'div', `2PT ${s.fg2m}/${s.fg2a} · 3PT ${s.fg3m}/${s.fg3a} · FT ${s.ftm}/${s.fta}`);
+    add(card, 'div', `${s.reb} REB · ${s.ast} AST · ${s.stl} STL · ${s.blk} BLK · ${s.to} TO · ${s.foul} FOUL`);
+  }
+  if (!saved) add(root, 'p', 'Choose a period before recording a play. Period off leaves new plays unassigned.');
+  add(root, 'h3', 'Play-by-play · newest first');
+  if (!plays.length) add(root, 'p', saved ? 'No individual plays saved for this game.' : 'No plays yet.');
+  const list = add(root, 'ol', '');
+  for (let i = plays.length - 1; i >= 0; i--) {
+    const row = add(list, 'li', '#' + (i+1) + ' · ' + label(plays[i]) + ' · ' + playName(plays[i]) + (plays[i].spot ? ' · ' + zoneNames[shotZone(plays[i].spot)] : ''));
+    if (!saved) {
+      const edit = add(row, 'button', 'Edit');
+      edit.className = 'review';
+      edit.setAttribute('aria-label', 'Edit play ' + (i+1));
+      edit.onclick = () => editPlay(i);
+    }
+  }
+  const report = document.getElementById('report');
+  if (!report.open) report.showModal();
+  report.scrollTop = 0;
+}
+
+function playName(entry) {
+  if (entry.type === 'other') {
+    return {reb:'Rebound', ast:'Assist', stl:'Steal', blk:'Block', to:'Turnover', foul:'Foul'}[entry.stat];
+  }
+  const shot = entry.type === 'ft' ? 'FT' : entry.type + 'PT';
+  return shot + (entry.result === 'make' ? ' made' : ' miss');
+}
+
+function refreshAll(removed) {
+  const last = undoStack[undoStack.length - 1];
+  const recent = last ? '#' + undoStack.length + ' · ' + playName(last) + (last.period ? ' · ' + last.period : '') : 'No plays yet';
+  set('quickPts', g.pts);
+  set('lastPlay', removed ? 'Undid ' + playName(removed) + ' · ' + recent : recent);
+  document.getElementById('quickUndo').disabled = !last;
   // header
   document.getElementById('gamePlayerName').textContent = player.name;
   document.getElementById('gamePlayerMeta').textContent = `#${player.num} · ${player.pos} · ${player.team}`;
@@ -1331,7 +1846,271 @@ function pctStr(m, a) {
   return a>0 ? (m/a*100).toFixed(1)+'%' : '—%';
 }
 
+let metric = 'PTS';
+function renderDashboard() {
+  const root = document.getElementById('dash');
+  const games = [...gameLog].sort((a,b) => (a.date || '').localeCompare(b.date || ''));
+  root.replaceChildren();
+  function put(parent, tag, value='', cls='') {
+    const el = document.createElement(tag);
+    el.textContent = value;
+    el.className = cls;
+    parent.append(el);
+    return el;
+  }
+  if (!games.length) {
+    put(root,'p','Finalize a game to see trends, season highs and scoring by quarter.');
+    return;
+  }
+  const mapButton=put(root,'button','Season shot chart','review');
+  mapButton.id='seasonMap';
+  mapButton.onclick=()=>showCourt(gameLog);
+  const fields = {PTS:'pts', REB:'reb', AST:'ast'};
+  function shots(s,key) {
+    if (key === 'FG%') return [s.fg2m+s.fg3m,s.fg2a+s.fg3a];
+    return key === '3PT%' ? [s.fg3m,s.fg3a] : [s.ftm,s.fta];
+  }
+  const metrics = [...Object.keys(fields),'FG%','3PT%','FT%'];
+  const controls = put(root,'div','','metrics');
+  const chart = put(root,'div');
+  chart.id = 'trend';
+  const caption = put(root,'p');
+  caption.setAttribute('aria-live','polite');
+  let selected = games.length - 1;
+  function draw() {
+    chart.replaceChildren();
+    const percent = !fields[metric];
+    const values = games.map(({stats}) => {
+      if (!percent) return stats[fields[metric]];
+      const [m,a] = shots(stats,metric);
+      return a ? 100*m/a : null;
+    });
+    const max = percent ? 100 : Math.max(1,...values);
+    function highlight(i) {
+      selected = i;
+      const game = games[i];
+      Array.from(chart.children).forEach((bar,j)=>bar.setAttribute('aria-pressed',j===i));
+      const result = percent ? shots(game.stats,metric).join('/') + ' · ' + (values[i]===null ? 'No attempts' : values[i].toFixed(1)+'%') : values[i] + ' ' + metric;
+      caption.textContent = [game.date,game.opp,result].join(' · ');
+    }
+    games.forEach((game,i)=>{
+      const value = values[i];
+      const label = value===null ? '—' : percent ? value.toFixed(1)+'%' : String(value);
+      const bar = put(chart,'button',label);
+      bar.setAttribute('aria-label',[game.date, game.opp, metric, value===null?'No attempts':label].join(' '));
+      put(bar,'i').style.height = (value===null ? 0 : Math.max(2,96*value/max))+'px';
+      put(bar,'span',game.date?.slice(5).replace('-','/') || '#'+(i+1));
+      bar.onclick = ()=>highlight(i);
+    });
+    highlight(selected);
+    const bar = chart.children[selected];
+    chart.scrollLeft = bar.offsetLeft-chart.firstChild.offsetLeft-chart.clientWidth/2+bar.offsetWidth/2;
+  }
+  metrics.forEach(key=>{
+    const btn=put(controls,'button',key);
+    btn.setAttribute('aria-pressed',key===metric);
+    btn.onclick=()=>{
+      metric=key;
+      for (const item of controls.children) item.setAttribute('aria-pressed',item===btn);
+      draw();
+    };
+  });
+  draw();
+  document.getElementById('performance').ontoggle = event => { if(event.target.open) draw(); };
+  put(root,'p','Tap a bar for game details. Swipe for earlier games. — means no attempts.');
+  const recent = games.slice(-5);
+  put(root,'h3','Per game & shooting');
+  function line(...cells) {
+    const row = put(root,'div','','line');
+    cells.forEach(cell=>put(row,'span',cell));
+  }
+  line('Stat','Last '+recent.length,'Season');
+  function average(group,key) {
+    if (fields[key]) return (group.reduce((n,g)=>n+g.stats[fields[key]],0)/group.length).toFixed(1);
+    let made=0, attempts=0;
+    for (const game of group) {
+      const [m,a]=shots(game.stats,key);
+      made+=m; attempts+=a;
+    }
+    return attempts ? (100*made/attempts).toFixed(1)+'%' : '—';
+  }
+  metrics.forEach(key=>line(key,average(recent,key),average(games,key)));
+  put(root,'h3','Season highs');
+  for (const [name,key] of Object.entries(fields)) {
+    const high = Math.max(...games.map(game=>game.stats[key]));
+    const ties = games.filter(game=>game.stats[key]===high);
+    const best = ties[ties.length-1];
+    const row = put(root,'div');
+    put(row,'b',high+' '+name,'peak');
+    if (high) put(row,'p',best.date+' · '+best.opp+(ties.length>1?' · Tied across '+ties.length+' games':''));
+  }
+  put(root,'h3','Points by quarter');
+  const points = {Q1:0,Q2:0,Q3:0,Q4:0,OT:0,Unassigned:0};
+  for (const game of games) {
+    let rest = game.stats.pts;
+    for (const play of game.plays || []) {
+      if (!['Q1','Q2','Q3','Q4','OT'].includes(play.period)) continue;
+      const stats=freshStats();
+      countPlay(stats,play);
+      points[play.period]+=stats.pts;
+      rest-=stats.pts;
+    }
+    points.Unassigned+=rest;
+  }
+  const scale=Math.max(1,...Object.values(points));
+  const top=Math.max(points.Q1,points.Q2,points.Q3,points.Q4);
+  for (const [name,value] of Object.entries(points)) {
+    if (!value && ['Unassigned','OT'].includes(name)) continue;
+    const row=put(root,'div','','split');
+    put(row,'span',name);
+    const bar=put(row,'i');
+    bar.style.width=(value*100/scale)+'%';
+    if (top && name.startsWith('Q') && value===top) bar.style.background='var(--gold)';
+    put(row,'b',value);
+  }
+  if (points.Unassigned) put(root,'p','Unassigned includes points saved without a period.');
+}
+
+const GOAL_KEY='courtstat_goals_v1';
+const goalLabels={pts:'Points',reb:'Rebounds',ast:'Assists',fg:'FG%',three:'3PT%',ft:'FT%'};
+const goalNode=id=>document.getElementById(id);
+const identity=value=>String(value||'').trim().toLowerCase();
+const goalScopeKey=()=>JSON.stringify([identity(player.name),identity(player.season)]);
+let targets={};
+function goalItem(parent,tag,value='',cls='') {
+  const el=document.createElement(tag);
+  el.className=cls;
+  el.textContent=value;
+  parent.append(el);
+  return el;
+}
+for(const [key,name] of Object.entries(goalLabels)) {
+  const label=goalItem(goalNode('goalInputs'),'label',name);
+  const input=goalItem(label,'input');
+  Object.assign(input,{id:'target-'+key,type:'number',step:'0.1',min:'0.1',inputMode:'decimal'});
+  if(name.endsWith('%')) input.max='100';
+}
+function toggleGoals() {
+  const form=goalNode('goalForm');
+  form.hidden=!form.hidden;
+  goalNode('changeGoals').hidden=!form.hidden;
+  set('goalStatus','');
+  for(const key in goalLabels) goalNode('target-'+key).value=targets[key]??'';
+}
+function loadGoals() {
+  goalNode('goalForm').hidden=true;
+  goalNode('changeGoals').hidden=false;
+  goalNode('legacyGames').checked=false;
+  set('goalStatus','');
+  try { targets=JSON.parse(localStorage.getItem(GOAL_KEY)||'{}')[goalScopeKey()] || {}; }
+  catch { targets={};set('goalStatus','Goals could not be loaded.'); }
+  drawGoals();
+}
+goalNode('goalForm').onsubmit=event=>{
+  event.preventDefault();
+  const next={};
+  for(const key in goalLabels) {
+    const value=goalNode('target-'+key).valueAsNumber;
+    if(Number.isFinite(value)) next[key]=value;
+  }
+  try {
+    const all=JSON.parse(localStorage.getItem(GOAL_KEY)||'{}');
+    all[goalScopeKey()]=next;
+    localStorage.setItem(GOAL_KEY,JSON.stringify(all));
+  } catch { set('goalStatus','Could not save goals on this device.');return; }
+  targets=next;
+  toggleGoals();
+  drawGoals();
+  set('goalStatus',Object.keys(next).length?'Goals saved on this device.':'Goals cleared.');
+};
+function goalValue(games,key) {
+  if(!games.length) return null;
+  const sum=k=>games.reduce((total,game)=>total+(game.stats[k]||0),0);
+  if(['pts','reb','ast'].includes(key)) return sum(key)/games.length;
+  const prefix=key==='three'?'fg3':key;
+  const shots=suffix=>key==='fg'?sum('fg2'+suffix)+sum('fg3'+suffix):sum(prefix+suffix);
+  return shots('a')?100*shots('m')/shots('a'):null;
+}
+function drawGoals() {
+  const include=goalNode('legacyGames').checked;
+  goalNode('legacyLabel').hidden=!gameLog.some(g=>!g.profile?.name);
+  const career=gameLog.filter(g=>g.profile?.name?identity(g.profile.name)===identity(player.name):include)
+    .sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  const games=career.filter(g=>!g.profile?.name || identity(g.profile.season)===identity(player.season));
+  set('goalScope',[player.name,player.season,games.length+' finalized '+(games.length===1?'game':'games')].join(' · '));
+  const bars=goalNode('goalBars'),stats=goalNode('goalStats');
+  bars.replaceChildren();
+  stats.replaceChildren();
+  const format=(value,key)=>value===null?'—':value.toFixed(1)+(goalLabels[key].endsWith('%')?'%':'');
+  const active=Object.keys(targets).length;
+  set('changeGoals',active?'Edit goals':'Set goals');
+  if(!active) goalItem(bars,'p','Choose a target to track your season average.');
+  for(const [key,target] of Object.entries(targets)) {
+    const value=goalValue(games,key);
+    const met=value!==null && value>=target;
+    const row=goalItem(bars,'div','','pair');
+    goalItem(row,'b',goalLabels[key]);
+    const label=format(value,key)+' / '+format(target,key)+(met?' · Met':'');
+    goalItem(row,met?'strong':'span',label);
+    const bar=goalItem(bars,'progress','',met?'met':'');
+    bar.max=target;
+    bar.value=Math.min(value??0,target);
+    bar.setAttribute('aria-label',goalLabels[key]+' '+label);
+  }
+  if(!games.length) goalItem(stats,'p','Finalize a game to start tracking this season.');
+  if(games.length>1) {
+    const n=Math.min(5,Math.floor(games.length/2));
+    const previous=games.slice(-2*n,-n),latest=games.slice(-n);
+    goalItem(stats,'h3','Season progress');
+    goalItem(stats,'p','Equal stretches by game date. A dash means no attempts.');
+    const heading=goalItem(stats,'div','','trend');
+    for(const col of ['Average','Prior '+n,'Last '+n]) goalItem(heading,'b',col);
+    for(const [key,name] of Object.entries(goalLabels)) {
+      const a=goalValue(previous,key), b=goalValue(latest,key);
+      const change=a===null||b===null||format(a,key)===format(b,key)?0:b-a;
+      const line=goalItem(stats,'div','','trend');
+      goalItem(line,'span',name);
+      goalItem(line,'span',format(a,key));
+      goalItem(line,'b',(change>0?'↑ ':change<0?'↓ ':'')+format(b,key),change>0?'up':change<0?'down':'');
+    }
+  } else if(games.length) goalItem(stats,'p','One more game unlocks the trend comparison.');
+  const categories={pts:'Points',reb:'Rebounds',ast:'Assists',stl:'Steals',blk:'Blocks'};
+  if(games.length) {
+    goalItem(stats,'h3','Season milestones');
+    const badges=goalItem(stats,'div');
+    badges.id='badges';
+    const doubles=games.map(game=>Object.keys(categories).filter(key=>game.stats[key]>=10).length);
+    function badge(label,count) {if(count) goalItem(badges,'span',label+' × '+count);}
+    badge('Double-double',doubles.filter(n=>n===2).length);
+    badge('Triple-double',doubles.filter(n=>n>=3).length);
+    for(const score of [10,20,30,40,50]) badge(score+'+ PTS',games.filter(game=>game.stats.pts>=score).length);
+    if(!badges.childElementCount) goalItem(badges,'p','Score 10 points or reach double digits in two categories for your first badge.');
+    else goalItem(stats,'p','Scoring badges count every threshold reached. Each game earns only its highest doubles badge.');
+  }
+  if(!career.length) return;
+  goalItem(stats,'h3','Personal records');
+  goalItem(stats,'p','Single-game highs across recorded seasons for this player name.');
+  for(const [key,name] of Object.entries(categories)) {
+    const best=Math.max(...career.map(g=>g.stats[key]||0));
+    if(!best) continue;
+    const ties=career.filter(g=>g.stats[key]===best);
+    const game=ties[ties.length-1];
+    const row=goalItem(stats,'div','','pair');
+    goalItem(row,'b',name);
+    goalItem(row,'strong',best+(ties.length>1?' · '+ties.length+' games':''));
+    goalItem(stats,'p',game.date+' · '+game.opp);
+  }
+}
+
+function safeText(value) {
+  const node=document.createElement('span');
+  node.textContent=value;
+  return node.innerHTML;
+}
+
 function renderSeason() {
+  loadGoals();
+  renderDashboard();
   document.getElementById('seasonTitle').textContent = player.season;
   document.getElementById('seasonSub').textContent   = `${player.name} · #${player.num} · ${player.pos}`;
   const gp = gameLog.length;
@@ -1361,7 +2140,7 @@ function renderSeason() {
     const s = gm.stats;
     const fgm_g = s.fg2m+s.fg3m, fga_g = s.fg2a+s.fg3a;
     return `<tr>
-      <td>${gm.date} <span style="color:var(--muted)">${gm.loc==='H'?'vs':'@'} ${gm.opp}</span></td>
+      <td>${gm.date} <span style="color:var(--muted)">${gm.loc==='H'?'vs':'@'} ${safeText(gm.opp)}</span></td>
       <td class="pts-col">${s.pts}</td>
       <td class="hi">${s.reb}</td>
       <td class="hi">${s.ast}</td>
@@ -1406,13 +2185,13 @@ function renderSeason() {
     <div style="margin-top:28px">
       <div class="card-label">Game Log</div>
       <div class="game-cards">
-        ${[...gameLog].reverse().map(gm => {
+        ${[...gameLog].reverse().map((gm,index) => {
           const s = gm.stats;
           const fgm_g = s.fg2m+s.fg3m, fga_g = s.fg2a+s.fg3a;
           return `<div class="game-card">
             <div>
               <div class="game-card-date">${gm.date}</div>
-              <div class="game-card-opp">${gm.loc==='H'?'vs':'@'} ${gm.opp}</div>
+              <div class="game-card-opp">${gm.loc==='H'?'vs':'@'} ${safeText(gm.opp)}</div>
             </div>
             <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--muted2)">${gm.ourScore}–${gm.theirScore}</div>
             <span class="result-badge ${gm.result==='W'?'w-badge':gm.result==='L'?'l-badge':'t-badge'}">${gm.result}</span>
@@ -1427,6 +2206,7 @@ function renderSeason() {
               <div class="game-stat-pill"><span class="gsp-label">BLK</span><span class="gsp-val">${s.blk}</span></div>
               <div class="game-stat-pill"><span class="gsp-label">TO</span><span class="gsp-val" style="color:var(--red)">${s.to}</span></div>
             </div>
+            <button class="review" onclick="reviewGame(${gameLog.length-1-index})">Splits &amp; play-by-play</button>
           </div>`;
         }).join('')}
       </div>
@@ -1442,6 +2222,170 @@ function setMethod(m) {
   document.getElementById('mp-sms').classList.toggle('on',   m==='sms');
   document.getElementById('emailFields').style.display = m==='email'?'block':'none';
   document.getElementById('smsFields').style.display   = m==='sms'?'block':'none';
+}
+
+const reportEl=id=>document.getElementById(id);
+let reportVersion=0;
+function prepareReports() {
+  const picker=reportEl('reportGame');
+  picker.replaceChildren(...gameLog.map((game,i)=>new Option(
+    [game.date,game.opp,game.ourScore+'–'+game.theirScore].join(' · '),i
+  )).reverse());
+  picker.disabled=!gameLog.length;
+  paintReport();
+}
+
+async function paintReport() {
+  const version=++reportVersion;
+  const canvas=reportEl('gameSheet');
+  const game=gameLog[reportEl('reportGame').value];
+  const button=reportEl('pdfButton');
+  button.disabled=true;
+  canvas.hidden=true;
+  set('reportStatus',game?'Preparing report…':'Finalize a game to create a PDF report.');
+  if (!game) return;
+
+  const s=game.stats, profile=game.profile || player;
+  const sum=freshStats();
+  for(const gm of gameLog) for(const key of Object.keys(sum)) sum[key]+=gm.stats[key] || 0;
+  const plays=game.plays || [];
+  const shots=plays.filter(play=>isFieldGoal(play) && play.spot);
+  const zones=zoneNames.map(()=>[0,0]);
+  for(const play of shots) {
+    const zone=zones[shotZone(play.spot)];
+    zone[1]++;
+    if(play.result==='make') zone[0]++;
+  }
+  const periods=new Map(['Q1','Q2','Q3','Q4','OT'].map(name=>[name,freshStats()]));
+  const rest={...s};
+  for(const play of plays) if(periods.has(play.period)) countPlay(periods.get(play.period),play);
+  for(const part of periods.values()) for(const key of Object.keys(part)) rest[key]-=part[key];
+  if(Object.values(rest).some(Boolean)) periods.set('Unassigned',rest);
+
+  const svg=drawCourt(document.createElement('div'),shots,zones,false);
+  svg.setAttribute('width',1000);
+  svg.setAttribute('height',840);
+  const court=new Image();
+  court.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  try { await court.decode(); }
+  catch { if(version===reportVersion) set('reportStatus','Could not draw the court. Reopen Receipt to retry.'); return; }
+  if(version!==reportVersion) return;
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(2,0,0,2,0,0);
+  const ink='#152334', muted='#495d72', accent='#b3450d', white='#ffffff';
+  const lines=[];
+  function rect(x,y,w,h,color) {ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+  function text(value,x,y,size=16,color=ink,weight=500,align='left',width=648) {
+    lines.push(value);
+    ctx.fillStyle=color;ctx.textAlign=align;ctx.font=weight+' '+size+'px Arial, sans-serif';
+    ctx.fillText(String(value),x,y,width);
+  }
+  function title(label,y) {
+    text(label,32,y,18,ink,800);
+    rect(32,y+9,656,2,'#dbe3ea');
+  }
+  const pct=(m,a)=>a?(100*m/a).toFixed(1)+'%':'—';
+  const fg=stats=>[stats.fg2m+stats.fg3m,stats.fg2a+stats.fg3a];
+  const pair=stats=>fg(stats).join('/');
+  rect(0,0,720,1020,white);
+  rect(0,0,720,148,ink);
+  rect(0,0,9,148,'#ff852e');
+  text('COURTSTAT   /   GAME REPORT',32,32,15,'#ffad62',800);
+  text(game.date,688,32,16,white,600,'right');
+  text([profile.name,profile.num?'#'+profile.num:'',profile.pos].filter(Boolean).join('  '),32,76,32,white,800,'left',445);
+  text(game.result+'   '+game.ourScore+'–'+game.theirScore,688,76,30,white,800,'right',195);
+  text([profile.team,profile.season].filter(Boolean).join('  ·  '),32,104,16,'#cddbea',500);
+  text((game.loc==='H'?'Home vs. ':'Away at ')+game.opp,32,131,18,white,700);
+  const keys=['pts','reb','ast','stl','blk','to','foul'];
+  text('SEASON AVG  /  '+gameLog.length+(gameLog.length===1?' GAME':' GAMES')+'   ·   Includes this game',32,250,14,muted,600);
+  keys.forEach((key,i)=>{
+    const x=78+i*94;
+    text(key.toUpperCase(),x,171,14,muted,700,'center');
+    text(s[key],x,205,30,i?ink:accent,800,'center');
+    text((sum[key]/gameLog.length).toFixed(1)+' avg',x,226,14,muted,500,'center');
+  });
+  title('Shooting',284);
+  const shooting=[['FG',fg],['2PT',v=>[v.fg2m,v.fg2a]],['3PT',v=>[v.fg3m,v.fg3a]],['FT',v=>[v.ftm,v.fta]]];
+  shooting.forEach(([key,read],i)=>{
+    const x=32+i*166, [m,a]=read(s);
+    rect(x,304,156,76,'#eef3f7');
+    text(key+'   '+m+'/'+a,x+10,324,15,muted,700);
+    text(pct(m,a),x+10,351,23,ink,800);
+    text('Season  '+pct(...read(sum)),x+10,372,14,muted,500);
+  });
+  title('Period breakdown',413);
+  const row=(values,y,bold=false)=>values.forEach((value,i)=>text(value,[32,164,236,307,374,427,480,532,584,630,687][i],y,15,bold?muted:ink,bold?700:500,i?'right':'left',i?66:120));
+  row(['Period','PTS','FG','3PT','FT','REB','AST','STL','BLK','TO','PF'],446,true);
+  let y=474;
+  for(const [period,v] of periods) {
+    if(!Object.values(v).some(Boolean)) continue;
+    row([period,v.pts,pair(v),v.fg3m+'/'+v.fg3a,v.ftm+'/'+v.fta,v.reb,v.ast,v.stl,v.blk,v.to,v.foul],y);
+    y+=24;
+  }
+  if(y===474) text('No recorded plays',32,y,16,muted);
+  text('Only periods with stats appear. Unassigned includes totals without period data.',32,624,14,muted);
+  title('Shot chart',657);
+  text(shots.length+' of '+fg(s)[1]+' field goals mapped',688,657,15,muted,600,'right');
+  ctx.drawImage(court,32,678,320,269);
+  text('●  Made',32,971,16,'#087952',700);
+  text('×  Miss',126,971,16,'#b42340',700);
+  text('Blue → orange = low → high FG%',379,969,14,muted);
+  text('ZONE',378,701,14,muted,700);
+  text('FG',583,701,14,muted,700,'right');
+  text('FG%',687,701,14,muted,700,'right');
+  zones.forEach(([m,a],i)=>{
+    const base=735+i*33;
+    rect(378,base-22,309,1,'#dbe3ea');
+    text(zoneNames[i],378,base,16);
+    text(m+'/'+a,583,base,16,ink,600,'right');
+    text(pct(m,a),687,base,16,accent,700,'right');
+  });
+  rect(0,987,720,33,ink);
+  text('COURTSTAT     /     PLAYER PERFORMANCE',32,1009,13,white,700);
+  text('—  No attempts',688,1009,13,white,500,'right');
+  canvas.setAttribute('aria-label',lines.join(' '));
+  canvas.hidden=false;
+  button.disabled=false;
+  set('reportStatus',game.profile?'One-page report · Ready to download':'Older game · Uses your current player profile.');
+}
+
+// Embed the exact preview as a high-resolution JPEG in a single-page PDF.
+function downloadReport() {
+  const data=atob(reportEl('gameSheet').toDataURL('image/jpeg',.96).split(',')[1]);
+  const bytes=Uint8Array.from(data,ch=>ch.charCodeAt(0));
+  const chunks=[], offsets=[0];
+  let size=0;
+  function write(value) {
+    const part=typeof value==='string'?new TextEncoder().encode(value):value;
+    chunks.push(part);
+    size+=part.length;
+  }
+  function object(body) {
+    offsets.push(size);
+    write((offsets.length-1)+' 0 obj\n'+body+'\nendobj\n');
+  }
+  write('%PDF-1.4\n');
+  object('<< /Type /Catalog /Pages 2 0 R >>');
+  object('<< /Type /Pages /Count 1 /Kids [3 0 R] >>');
+  object('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 576 816] /Resources << /XObject << /Card 5 0 R >> >> /Contents 4 0 R >>');
+  const draw='q 576 0 0 816 0 0 cm /Card Do Q\n';
+  object('<< /Length '+draw.length+' >>\nstream\n'+draw+'endstream');
+  offsets.push(size);
+  write('5 0 obj\n<< /Type /XObject /Subtype /Image /Width 1440 /Height 2040 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n');
+  write(bytes);
+  write('\nendstream\nendobj\n');
+  const start=size;
+  write('xref\n0 6\n0000000000 65535 f \n');
+  offsets.slice(1).forEach(offset=>write(String(offset).padStart(10,'0')+' 00000 n \n'));
+  write('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob(chunks,{type:'application/pdf'}));
+  const picker=reportEl('reportGame');
+  link.download='CourtStat-'+gameLog[picker.value].date+'-game-'+(Number(picker.value)+1)+'.pdf';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
 }
 
 function buildReceipt() {
@@ -1655,7 +2599,7 @@ function renderSyncLog() {
   const el = document.getElementById('syncLog');
   if (!el) return;
   el.innerHTML = syncLog.length
-    ? [...syncLog].reverse().slice(0,20).map(l => `<div>${l}</div>`).join('')
+    ? [...syncLog].reverse().slice(0,20).map(l => `<div>${safeText(l)}</div>`).join('')
     : 'No sync activity yet.';
 }
 
@@ -1664,7 +2608,7 @@ function setSyncIndicator(msg, type) {
   if (!el) return;
   const colors = { syncing:'var(--blue)', ok:'var(--green)', err:'var(--red)', '':'var(--muted)' };
   el.innerHTML = msg
-    ? `<span style="font-size:12px;color:${colors[type]||colors['']};letter-spacing:1px">${msg}</span>`
+    ? `<span style="font-size:12px;color:${colors[type]||colors['']};letter-spacing:1px">${safeText(msg)}</span>`
     : '';
 }
 
@@ -1814,8 +2758,56 @@ if (player.name) {
   });
 }
 
+// Keep the focused control inside Safari's visible area as the keyboard animates.
+(() => {
+  const viewport = window.visualViewport;
+  const mobile = matchMedia('(max-width: 768px), (pointer: coarse)');
+  const body = document.body;
+  let timer;
+  function positionField() {
+    const field = document.activeElement;
+    const editing = mobile.matches && field?.matches('input, textarea, select') && !field.closest('dialog');
+    body.classList.toggle('editing', !!editing);
+    const top = viewport?.offsetTop || 0;
+    const height = viewport?.height || innerHeight;
+    body.style.setProperty('--visible-top', top + 'px');
+    body.style.setProperty('--visible-height', height + 'px');
+    body.style.setProperty('--keyboard-space', Math.max(0, innerHeight - height) + 'px');
+    if (!editing) return;
+
+    const box = field.closest('.modal-box');
+    const bounds = box?.getBoundingClientRect();
+    const upper = bounds ? bounds.top + 12 : Math.max(top, document.querySelector('header').getBoundingClientRect().bottom) + 12;
+    const lower = bounds ? bounds.bottom - 12 : top + height - 76;
+    const rect = field.getBoundingClientRect();
+    if (rect.top - 24 >= upper && rect.bottom <= lower) return;
+    const delta = rect.top + rect.height / 2 - (upper + lower) / 2;
+    if (box) box.scrollTop += delta;
+    else window.scrollBy(0, delta);
+  }
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(positionField, 90);
+  }
+  document.addEventListener('focusin', schedule);
+  document.addEventListener('focusout', schedule);
+  viewport?.addEventListener('resize', schedule);
+  window.addEventListener('resize', schedule);
+})();
+
 // Initial render
 refreshAll();
+toggleGameDay();
+if (new URLSearchParams(location.search).get('view') === 'goals') {
+  showView('season');
+  document.getElementById('goals').open=true;
+}
+if (new URLSearchParams(location.search).get('view') === 'reports') showView('receipt');
+if (new URLSearchParams(location.search).get('view') === 'court') showCourt();
+if (new URLSearchParams(location.search).get('view') === 'performance') {
+  showView('season');
+  document.getElementById('performance').open = true;
+}
 </script>
 </body>
 </html>
